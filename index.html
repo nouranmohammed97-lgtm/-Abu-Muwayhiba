@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تمرن على كلمات الفيديو بالإنجليزي</title>
+<style>
+:root{--bg:#f2f7f6;--card:#fff;--ink:#12302d;--mute:#5b7370;--line:#cfe0dd;--acc:#0f766e;--acc-ink:#fff;--gold:#e9b44c;--ok:#1d8a4b;--bad:#c2410c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1b1a;--card:#162826;--ink:#e6f2f0;--mute:#97b3af;--line:#2a4440;--acc:#2dd4bf;--acc-ink:#06201d;--gold:#e9b44c;--ok:#4ade80;--bad:#fb923c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1b1a;--card:#162826;--ink:#e6f2f0;--mute:#97b3af;--line:#2a4440;--acc:#2dd4bf;--acc-ink:#06201d;--ok:#4ade80;--bad:#fb923c}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:6px 0 2px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:.95rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab,.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.95rem;cursor:pointer}
+.tab[aria-selected="true"],.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.en{font-family:Georgia,"Times New Roman",serif;direction:ltr;unicode-bidi:isolate}
+.big{font-size:2.6rem;font-weight:700;text-align:center;margin:8px 0 2px;direction:ltr}
+.pron{text-align:center;color:var(--mute);font-size:1.15rem;min-height:1.8em}
+.mean{text-align:center;font-size:1.6rem;font-weight:700;color:var(--acc);min-height:2.4em;margin:6px 0}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.play{border-radius:50%;width:84px;height:84px;font-size:2rem;padding:0;display:block;margin:6px auto}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.opt{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:14px 8px;font:inherit;font-size:1.1rem;cursor:pointer}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.stat{display:flex;justify-content:space-between;color:var(--mute);font-size:.95rem;margin-bottom:8px}
+.fb{text-align:center;font-weight:700;min-height:1.8em;margin-top:10px}
+input.ans{width:100%;font-size:1.6rem;direction:ltr;text-align:center;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.note{color:var(--mute);font-size:.9rem;text-align:center;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>تمرّن على كلمات الفيديو</h1>
+<p class="sub">اسمع الكلمة بالإنجليزي، وكررها، وجرّب نفسك. اضغط على 🔊 في أي مكان.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="view"></div>
+<p class="note">الصوت من جهازك. لو ما سمعتش صوت، ارفع الصوت أو جرّب متصفح Chrome.</p>
+</main>
+<script>
+var W=[
+["Prophet","بروفِت","نبي","people"],["Messenger","ميسِنجر","رسول","people"],["Companions","كَمبانيِنز","الصحابة","people"],["Freed slave","فريد سليف","عبد مُعتَق","people"],["Captive","كابتِف","أسير","people"],["Martyrs","مارترز","الشهداء","people"],
+["Battle","باتِل","معركة","places"],["Camel","كامِل","جمل","places"],["Graves","جريفز","قبور","places"],["Night","نايت","ليل","places"],["Darkness","داركنِس","ظلام","places"],["Fountain","فاونتِن","حوض","places"],["Kingdom","كينجدوم","مُلك","places"],
+["Die","داي","يموت","verbs"],["Visit","فيزِت","يزور","verbs"],["Choose","تشوز","يختار","verbs"],["Stay","ستاي","يبقى","verbs"],["Pray","بري","يصلّي","verbs"],["Walk","ووك","يمشي","verbs"],["Seek forgiveness","سيك فورجيفنِس","يستغفر","verbs"],
+["Death","ديث","موت","key"],["Sickness","سيكنِس","مرض","key"],["Choice","تشويس","اختيار","key"],["Forever","فوريفر","للأبد","key"],["Paradise","باراداس","الجنة","key"],["Lord","لورد","رب","key"],["Blessed","بليسد","مُنعَم عليه","key"],["Patient","بيشِنت","صبور","key"],["Loyalty","لويالتي","وفاء","key"],["Trials","ترايالز","ابتلاءات","key"],["Last time","لاست تايم","آخر مرة","key"]
+];
+var CATS={all:"الكل",people:"الأشخاص",places:"الأماكن",verbs:"الأفعال",key:"كلمات مهمة"};
+var TABS=[["cards","بطاقات"],["listen","اسمع واختر"],["type","اسمع واكتب"],["speak","انطق"]];
+var st={tab:"cards",cat:"all",i:0,flip:false,known:{},score:0,total:0,streak:0,cur:null,done:false,slow:false};
+var view=document.getElementById("view"),tabsEl=document.getElementById("tabs");
+
+function say(t,slow){
+  try{
+    var s=window.speechSynthesis;if(!s)return;s.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=slow?0.5:0.85;
+    var v=s.getVoices().filter(function(x){return /^en/i.test(x.lang)});
+    var pick=v.filter(function(x){return /en-US/i.test(x.lang)})[0]||v[0];if(pick)u.voice=pick;
+    s.speak(u);
+  }catch(e){}
+}
+function pool(){return W.filter(function(w){return st.cat==="all"||w[3]===st.cat})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function drawTabs(){
+  tabsEl.innerHTML=TABS.map(function(t){return '<button class="tab" role="tab" aria-selected="'+(st.tab===t[0])+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join("");
+  tabsEl.onclick=function(e){var b=e.target.closest("[data-t]");if(!b)return;st.tab=b.dataset.t;st.i=0;st.flip=false;st.score=0;st.total=0;st.streak=0;st.cur=null;drawTabs();render()};
+}
+function chips(){
+  return '<div class="chips">'+Object.keys(CATS).map(function(k){return '<button class="chip" aria-pressed="'+(st.cat===k)+'" data-c="'+k+'">'+CATS[k]+'</button>'}).join("")+'</div>';
+}
+function bindChips(){
+  view.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){st.cat=b.dataset.c;st.i=0;st.flip=false;st.cur=null;st.score=0;st.total=0;render()}});
+}
+function render(){({cards:cards,listen:listen,type:typeQ,speak:speak})[st.tab]()}
+
+/* ---------- cards ---------- */
+function cards(){
+  var p=pool(),w=p[st.i%p.length],k=Object.keys(st.known).length;
+  view.innerHTML=chips()+'<div class="panel"><div class="stat"><span>بطاقة '+(st.i%p.length+1)+' من '+p.length+'</span><span>حفظت: '+k+' / '+W.length+'</span></div>'
+  +'<div class="bar"><i style="width:'+Math.round(k/W.length*100)+'%"></i></div>'
+  +'<div class="big en">'+esc(w[0])+'</div><div class="pron">'+w[1]+'</div>'
+  +'<div class="mean">'+(st.flip?w[2]:"")+'</div>'
+  +'<div class="row"><button class="btn" id="a1">🔊 اسمع</button><button class="btn alt" id="a2">🐢 ببطء</button><button class="btn alt" id="a3">'+(st.flip?"أخفِ المعنى":"أظهر المعنى")+'</button></div>'
+  +'<div class="row"><button class="btn alt" id="pv">السابق</button><button class="btn alt" id="kn">'+(st.known[w[0]]?"✓ حفظتها":"حفظتها؟")+'</button><button class="btn" id="nx">التالي</button></div></div>';
+  bindChips();
+  document.getElementById("a1").onclick=function(){say(w[0])};
+  document.getElementById("a2").onclick=function(){say(w[0],true)};
+  document.getElementById("a3").onclick=function(){st.flip=!st.flip;cards()};
+  document.getElementById("pv").onclick=function(){st.i=(st.i-1+p.length)%p.length;st.flip=false;cards();say(p[st.i][0])};
+  document.getElementById("nx").onclick=function(){st.i=(st.i+1)%p.length;st.flip=false;cards();say(p[st.i][0])};
+  document.getElementById("kn").onclick=function(){if(st.known[w[0]])delete st.known[w[0]];else st.known[w[0]]=1;cards()};
+}
+
+/* ---------- listen & choose ---------- */
+function newQ(){
+  var p=pool();if(p.length<4)p=W;
+  var w=p[Math.floor(Math.random()*p.length)];
+  var others=shuffle(W.filter(function(x){return x[0]!==w[0]})).slice(0,3);
+  st.cur={w:w,opts:shuffle(others.concat([w])),done:false};
+  setTimeout(function(){say(w[0])},250);
+}
+function listen(){
+  if(!st.cur)newQ();
+  var c=st.cur;
+  view.innerHTML=chips()+'<div class="panel"><div class="stat"><span>الصح: '+st.score+' من '+st.total+'</span><span>🔥 '+st.streak+'</span></div>'
+  +'<p class="pron">اسمع الكلمة، ثم اختر معناها</p><button class="btn play" id="pl" aria-label="اسمع">🔊</button>'
+  +'<div class="row"><button class="btn alt" id="sl">🐢 ببطء</button></div>'
+  +'<div class="opts">'+c.opts.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o[2]+'</button>'}).join("")+'</div>'
+  +'<div class="fb" id="fb"></div><div class="row"><button class="btn" id="nq" '+(c.done?"":"hidden")+'>السؤال التالي</button></div></div>';
+  bindChips();
+  document.getElementById("pl").onclick=function(){say(c.w[0])};
+  document.getElementById("sl").onclick=function(){say(c.w[0],true)};
+  view.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+    if(c.done)return;c.done=true;st.total++;
+    var o=c.opts[+b.dataset.i],right=o[0]===c.w[0];
+    if(right){st.score++;st.streak++;b.classList.add("ok")}else{st.streak=0;b.classList.add("bad");
+      view.querySelectorAll(".opt").forEach(function(x){if(c.opts[+x.dataset.i][0]===c.w[0])x.classList.add("ok")})}
+    var fb=document.getElementById("fb");fb.textContent=right?"أحسنت! ":"الإجابة: "+c.w[2]+" — ";fb.textContent+=c.w[0];
+    document.getElementById("nq").hidden=false;say(c.w[0]);
+  }});
+  document.getElementById("nq").onclick=function(){st.cur=null;listen()};
+}
+
+/* ---------- listen & type ---------- */
+function typeQ(){
+  if(!st.cur){var p=pool();var w=p[Math.floor(Math.random()*p.length)];st.cur={w:w,done:false,hint:false};setTimeout(function(){say(w[0])},250)}
+  var c=st.cur;
+  view.innerHTML=chips()+'<div class="panel"><div class="stat"><span>الصح: '+st.score+' من '+st.total+'</span><span>🔥 '+st.streak+'</span></div>'
+  +'<p class="pron">اسمع واكتب الكلمة بالإنجليزي</p><button class="btn play" id="pl" aria-label="اسمع">🔊</button>'
+  +'<div class="mean" style="min-height:1.6em;font-size:1.2rem">'+c.w[2]+'</div>'
+  +'<input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(c.hint?c.w[0][0]+"…":"اكتب هنا")+'" '+(c.done?"disabled":"")+'>'
+  +'<div class="fb" id="fb"></div>'
+  +'<div class="row"><button class="btn alt" id="sl">🐢 ببطء</button><button class="btn alt" id="hn">تلميح</button><button class="btn" id="ck">'+(c.done?"التالي":"تحقق")+'</button></div></div>';
+  bindChips();
+  var inp=document.getElementById("ans"),fb=document.getElementById("fb");
+  document.getElementById("pl").onclick=function(){say(c.w[0])};
+  document.getElementById("sl").onclick=function(){say(c.w[0],true)};
+  document.getElementById("hn").onclick=function(){c.hint=true;inp.placeholder=c.w[0][0]+"… ("+c.w[0].length+" حروف)"};
+  function check(){
+    if(c.done){st.cur=null;typeQ();return}
+    var v=inp.value.trim().toLowerCase();if(!v){fb.textContent="اكتب الكلمة أولًا";return}
+    c.done=true;st.total++;
+    if(v===c.w[0].toLowerCase()){st.score++;st.streak++;fb.style.color="var(--ok)";fb.textContent="صح! "+c.w[0]}
+    else{st.streak=0;fb.style.color="var(--bad)";fb.textContent="الصحيح: "+c.w[0]}
+    inp.disabled=true;document.getElementById("ck").textContent="التالي";say(c.w[0]);
+  }
+  document.getElementById("ck").onclick=check;
+  inp.onkeydown=function(e){if(e.key==="Enter")check()};
+  if(!c.done)inp.focus();
+}
+
+/* ---------- speak ---------- */
+function speak(){
+  var p=pool();
+  if(!st.cur){st.cur={w:p[Math.floor(Math.random()*p.length)]}}
+  var w=st.cur.w,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  view.innerHTML=chips()+'<div class="panel"><div class="stat"><span>نجحت: '+st.score+' من '+st.total+'</span><span>🔥 '+st.streak+'</span></div>'
+  +'<p class="pron">اسمع الكلمة، ثم اضغط 🎤 وقلها</p>'
+  +'<div class="big en">'+esc(w[0])+'</div><div class="pron">'+w[1]+' — '+w[2]+'</div>'
+  +'<div class="row"><button class="btn" id="a1">🔊 اسمع</button><button class="btn alt" id="a2">🐢 ببطء</button>'+(SR?'<button class="btn" id="mic">🎤 انطق</button>':"")+'<button class="btn alt" id="nx">كلمة أخرى</button></div>'
+  +'<div class="fb" id="fb">'+(SR?"":"المتصفح ده مش بيدعم التعرف على الصوت. كرر الكلمة بصوت عالي بعد ما تسمعها.")+'</div></div>';
+  bindChips();
+  document.getElementById("a1").onclick=function(){say(w[0])};
+  document.getElementById("a2").onclick=function(){say(w[0],true)};
+  document.getElementById("nx").onclick=function(){st.cur=null;speak()};
+  var mic=document.getElementById("mic"),fb=document.getElementById("fb");
+  if(mic)mic.onclick=function(){
+    try{
+      var r=new SR();r.lang="en-US";r.maxAlternatives=5;fb.style.color="var(--mute)";fb.textContent="بسمعك… قل الكلمة";
+      r.onresult=function(e){
+        var alts=[];for(var i=0;i<e.results[0].length;i++)alts.push(e.results[0][i].transcript.toLowerCase().replace(/[^a-z ]/g,"").trim());
+        st.total++;
+        if(alts.indexOf(w[0].toLowerCase())>-1){st.score++;st.streak++;fb.style.color="var(--ok)";fb.textContent="نطقك ممتاز! 🎉"}
+        else{st.streak=0;fb.style.color="var(--bad)";fb.textContent="سمعتك تقول: "+alts[0]+" — اسمع الكلمة وحاول تاني"}
+      };
+      r.onerror=function(){fb.style.color="var(--bad)";fb.textContent="ما قدرتش أسمعك. اسمح باستخدام الميكروفون وحاول تاني."};
+      r.start();
+    }catch(e){fb.textContent="الميكروفون غير متاح هنا."}
+  };
+}
+
+if(window.speechSynthesis)window.speechSynthesis.onvoiceschanged=function(){};
+drawTabs();render();
+</script>
+</body>
+</html>
